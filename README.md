@@ -8,6 +8,14 @@ own machine or Linux server.
 
 ![Research Flow showing dependency stages, nested research steps, and the Stages / Freeform switch](docs/screenshot.png)
 
+## Project direction
+
+How did a result change the plan? The [proposed architecture](docs/architecture.md#project-map)
+connects the current workflow to evidence, competing explanations and decisions.
+It sketches five views of one project, including a Sun map and a research cascade.
+
+[Try the fictional single-cell workflow](docs/architecture.md#try-the-workflow-today) · [Design notebook](docs/design.md) · [Idea log](IDEAS.md)
+
 ## Features
 
 - **Dependency stages** — group steps automatically from left to right, with independent steps together; switch to freeform to use your saved arrangement.

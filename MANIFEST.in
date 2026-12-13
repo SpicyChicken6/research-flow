@@ -1,8 +1,8 @@
 include .editorconfig .gitattributes .gitignore AGENTS.md
-include CHANGELOG.md SECURITY.md start.sh package.json
+include CHANGELOG.md IDEAS.md SECURITY.md start.sh package.json
 include .github/workflows/test.yml
 recursive-include deploy *.service
-recursive-include docs *.md *.png
+recursive-include docs *.md *.png *.webp
 recursive-include examples *.yaml
 recursive-include scripts *.py *.sh
 recursive-include tests *.py *.mjs *.json

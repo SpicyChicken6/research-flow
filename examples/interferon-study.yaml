@@ -1,0 +1,70 @@
+schema_version: 1
+project:
+  id: interferon-study
+  name: Why is the interferon signal higher?
+  description: >-
+    Fictional single-cell study of six cases and six controls.
+    All records, results and file paths are illustrative.
+tasks:
+  - id: inputs
+    title: Check counts and donor labels
+    status: done
+    goal: Match each cell to one donor and one cell type.
+    inputs: [input/cells.h5ad, input/donors.tsv]
+    outputs: [work/annotated.h5ad]
+    notes: Both groups occur in both batches. The donor is the replicate.
+  - id: run-14
+    title: Score the pooled signal
+    status: done
+    depends_on: [inputs]
+    goal: Compare donor-level interferon scores with batch adjustment.
+    inputs: [work/annotated.h5ad, input/donors.tsv]
+    outputs: [results/all_cells.tsv]
+    notes: The pooled score is higher in cases. It can reflect both cell composition and expression.
+  - id: run-15
+    title: Compare within cell types
+    status: done
+    depends_on: [inputs]
+    goal: Aggregate counts by donor and cell type before comparing groups.
+    inputs: [work/annotated.h5ad, input/donors.tsv]
+    outputs: [results/by_type.tsv]
+    notes: The analysis completed. Estimates remain too imprecise to rule out activation.
+  - id: run-16
+    title: Estimate myeloid fractions
+    status: done
+    depends_on: [inputs]
+    goal: Calculate the fraction of recovered cells labeled myeloid in each donor.
+    inputs: [work/annotated.h5ad, input/donors.tsv]
+    outputs: [results/fractions.tsv]
+    notes: Median fractions were 18% in cases and 10% in controls. A contribution to the pooled signal remains a hypothesis.
+  - id: t01
+    title: Check donor sensitivity
+    status: todo
+    depends_on: [run-15]
+    goal: Check uncertainty and the influence of individual donors within each cell type.
+    inputs: [results/by_type.tsv, work/annotated.h5ad, input/donors.tsv]
+    outputs: [results/donor_sensitivity.pdf]
+  - id: t02
+    title: Reweight cell types
+    status: todo
+    depends_on: [run-14, run-16]
+    goal: Compare pooled scores after applying a common cell-type composition to both groups.
+    inputs: [results/all_cells.tsv, results/fractions.tsv, work/annotated.h5ad, input/donors.tsv]
+    outputs: [results/reweighted_scores.tsv]
+  - id: review
+    title: Revisit the activation claim
+    status: todo
+    depends_on: [t01, t02]
+    goal: Assess whether the evidence favors activation, a change in composition, both or neither.
+    inputs: [results/donor_sensitivity.pdf, results/reweighted_scores.tsv]
+    outputs: [notes/decision-log.md]
+    notes: Decision D01 reports the pooled difference and leaves activation open. Record any change and its rationale.
+layout:
+  positions:
+    inputs: {x: 0, y: 218}
+    run-15: {x: 320, y: 0}
+    run-14: {x: 320, y: 218}
+    run-16: {x: 320, y: 436}
+    t01: {x: 640, y: 0}
+    t02: {x: 640, y: 330}
+    review: {x: 960, y: 218}
